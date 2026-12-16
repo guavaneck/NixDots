@@ -1,22 +1,13 @@
-{
-  config,
-  pkgs,
-  lib,
-  ...
-}: 
-{
-  users.mutableUsers = true;
-  users.users.guava = {
+{pkgs, ...}: let
+  account = {
     isNormalUser = true;
     shell = pkgs.fish;
     extraGroups = ["wheel" "video" "audio" "docker" "networkmanager"];
   };
-  users.users.rokakaka = {
-    isNormalUser = true;
-    shell = pkgs.fish;
-    extraGroups = ["wheel" "video" "audio" "render" "docker" "networkmanager"];
+in {
+  users.mutableUsers = true;
+  users.users.guava = account;
+  users.users.rokakaka = account // {
+    extraGroups = account.extraGroups ++ ["render"];
   };
-
-  # picks the right home-manager config by hostname
-  home-manager.users.${config.networking.hostName} = import ../../../../home/wyatt/${config.networking.hostName}.nix;
 }

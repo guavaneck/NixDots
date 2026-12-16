@@ -1,8 +1,4 @@
-{
-  pkgs,
-  inputs,
-  ...
-}: {
+{pkgs, ...}: {
   imports = [
     ./hardware-configuration.nix
 
@@ -13,29 +9,30 @@
     ../common/optional/docker.nix
     ../common/optional/pipewire.nix
     ../common/optional/steam.nix
-    ../common/optional/krita.nix
     ../common/optional/obs.nix
     ../common/optional/pc-bluetooth-fix.nix
     ../common/optional/mumble-server.nix
   ];
- 
-  environment.systemPackages = [
-    pkgs.brightnessctl
-    pkgs.easyeffects
-    pkgs.kicad
-    pkgs.appimage-run
-    # Native browser with WebUSB support for tablet firmware flashing.
-    pkgs.chromium
-    inputs.terax.packages.${pkgs.system}.terax
-    inputs.lmstudio.packages.${pkgs.system}.default
 
-    pkgs.rocmPackages.rocminfo
-    pkgs.rocmPackages.rocm-smi
-    pkgs.rocmPackages.clr
-    pkgs.rocmPackages.rocblas
-    pkgs.rocmPackages.hipblas
+  home-manager.users.rokakaka = import ../../home/wyatt/rokakaka.nix;
 
+  environment.systemPackages = with pkgs.rocmPackages; [
+    clr
+    rocblas
+    hipblas
   ];
+
+  programs.steam.package = pkgs.steam.override {
+    # Avoid a steamwebhelper (CEF) crash loop on RADV.
+    extraArgs = "-cef-disable-gpu-compositing";
+    # PICO-8's bundled 32-bit SDL loads PulseAudio at runtime.
+    extraLibraries = p: [p.libpulseaudio];
+  };
+  programs.gamescope = {
+    enable = true;
+    # Steam's container cannot inherit the privileged wrapper's capabilities.
+    capSysNice = false;
+  };
 
   networking.hostName = "rokakaka";
   networking.networkmanager.settings = {
@@ -44,8 +41,6 @@
     };
   };
   
-  programs.obs-studio.enableVirtualCamera = true;
-
   programs.nix-ld.enable = true;
   programs.nix-ld.libraries = with pkgs; [
     stdenv.cc.cc
@@ -87,7 +82,7 @@
 
   hardware.graphics.enable = true;
   hardware.graphics.enable32Bit = true;
-  hardware.cpu.intel.updateMicrocode = true;
+  hardware.cpu.amd.updateMicrocode = true;
   hardware.bluetooth.enable = true;
   hardware.amdgpu.opencl.enable = true;
 

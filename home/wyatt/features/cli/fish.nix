@@ -1,4 +1,3 @@
-{config, ... }:
 {
   home.sessionVariables = {
     EDITOR = "nvim";
@@ -14,7 +13,7 @@
 
     shellAliases = {
       ls = "eza";
-      upgrade = "sudo nixos-rebuild switch --flake $HOME/Test-Dotfiles/";
+      upgrade = ''sudo nixos-rebuild switch --flake "$HOME/NixDots#$(hostname)"'';
       fastfetch = "freshfetch";
     };
   };

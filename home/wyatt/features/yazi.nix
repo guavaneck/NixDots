@@ -1,7 +1,15 @@
 { pkgs, config, ... }: {
+  home.packages = [pkgs.dragon-drop];
+
   programs.yazi = {
     enable = true;
     shellWrapperName = "y";
+
+    keymap.mgr.prepend_keymap = [{
+      on = ["<A-d>"];
+      run = "shell -- ${pkgs.dragon-drop}/bin/dragon-drop -x -i -T %s";
+      desc = "Drag selected files";
+    }];
 
     settings = {
       mgr = {

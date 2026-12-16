@@ -1,9 +1,4 @@
-{
-  pkgs,
-  inputs,
-  outputs,
-  ...
-}: {
+{inputs, ...}: {
   imports = [
     ./hardware-configuration.nix
 
@@ -14,13 +9,24 @@
     ../common/optional/docker.nix
     ../common/optional/pipewire.nix
     ../common/optional/steam.nix
+    ../common/optional/obs.nix
+
+    inputs.nix-flatpak.nixosModules.nix-flatpak
   ];
- 
-  environment.systemPackages = [
-    pkgs.brightnessctl
-    pkgs.qemu
-    pkgs.quickemu
-  ];
+
+  home-manager.users.guava = import ../../home/wyatt/guava.nix;
+
+  services.flatpak = {
+    enable = true;
+    packages = [{appId = "com.parsecgaming.parsec"; origin = "flathub";}];
+    update.auto.enable = true;
+  };
+  services.usbmuxd.enable = true;
+
+  xdg.portal.wlr.settings.screencast = {
+    chooser_type = "none";
+    output_name = "eDP-1";
+  };
 
   networking.hostName = "guava";
 

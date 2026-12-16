@@ -1,6 +1,4 @@
 {pkgs, ...}: {
-  environment.systemPackages = [pkgs.swayfx];
-
   security.polkit.enable = true;
 
   xdg.portal = {
@@ -20,5 +18,4 @@
   # ----- login manager -----
   services.displayManager.ly.enable = true;
 }
-
 

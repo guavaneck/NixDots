@@ -18,5 +18,6 @@
     appimage-run
     freshfetch
     codex
+    nodejs
   ];
 }

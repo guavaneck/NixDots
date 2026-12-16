@@ -6,19 +6,18 @@
     profiles.wyatt = {
       search = {
         force = true;
-        default = "qwant";
+        default = "ecosia";
         engines = {
           bing.metaData.hidden = true;
-          qwant = {
-            name = "Qwant";
+          ecosia = {
+            name = "Ecosia";
             urls = [{
-              template = "https://www.qwant.com/?q={searchTerms}";
+              template = "https://www.ecosia.org/search?q={searchTerms}";
             }];
           };
         };
       };
       extensions.packages = with pkgs.inputs.firefox-addons; [
-        qwant-tracker-blocker
         ublock-origin
       ]; 
       settings = {

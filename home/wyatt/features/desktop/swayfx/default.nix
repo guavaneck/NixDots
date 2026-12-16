@@ -1,6 +1,6 @@
 {
+  lib,
   pkgs,
-  inputs,
   config,
   ...
 }: let
@@ -134,6 +134,17 @@ in {
     };
   };
 
+  # Home Manager imports the compositor environment before starting this target.
+  systemd.user.services = let
+    swaySession = {
+      Install.WantedBy = lib.mkForce ["sway-session.target"];
+      Unit.PartOf = lib.mkForce ["sway-session.target"];
+    };
+  in {
+    walker = swaySession;
+    elephant = swaySession;
+  };
+
   home.packages = with pkgs; [
     wofi
     cliphist
@@ -178,9 +189,6 @@ in {
     '';
 
     config = {
-      startup = [
-        {command = "dbus-update-activation-environment --systemd WAYLAND_DISPLAY XDG_CURRENT_DESKTOP SWAYSOCK";}
-      ];
       modifier = "Mod4";
       terminal = "${pkgs.kitty}/bin/kitty";
 

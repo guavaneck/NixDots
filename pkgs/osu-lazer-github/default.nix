@@ -5,11 +5,11 @@
   makeWrapper,
 }: let
   pname = "osu-lazer-github";
-  version = "2026.804.2";
+  version = "2026.1005.0";
 
   src = fetchurl {
     url = "https://github.com/ppy/osu/releases/download/${version}-lazer/osu.AppImage";
-    hash = "sha256-0K/dyvIwrlBzcexYDCCilNknJdEZja1OTfAotP6MvjY=";
+    hash = "sha256-KEEI5lNzqDOb7spA4sFLFSjBd71s4eshQHY5+OUI2i4=";
   };
 in
   appimageTools.wrapType2 (finalAttrs: {

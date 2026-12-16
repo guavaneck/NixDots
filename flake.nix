@@ -3,6 +3,8 @@
 
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    discord-nixpkgs.url = "github:nixos/nixpkgs/d2f67949798825fe853f7c5d0492b8bf016d3f88";
+    chatgpt-nixpkgs.url = "github:nixos/nixpkgs/6ad374491221ae2f2a6c34944697e8158f736495";
     systems.url = "github:nix-systems/default-linux";
 
     home-manager = {
@@ -25,13 +27,15 @@
       url = "github:Daaboulex/lmstudio-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
+    osu-nixos = {
+      url = "github:afanetd/linux-osu-stable-installer-nixos";
+    };
+    nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=v0.8.0";
   };
 
   outputs = {
     self,
     nixpkgs,
-    home-manager,
     systems,
     ...
   } @ inputs: let
@@ -52,17 +56,15 @@
     formatter = forEachSystem (pkgs: pkgs.alejandra);
 
     nixosConfigurations = {
-      # Laptop 
       guava = nixpkgs.lib.nixosSystem {
         modules = [./hosts/guava];
         specialArgs = {inherit inputs outputs;};
       };
-      
+
       rokakaka = nixpkgs.lib.nixosSystem {
         modules = [./hosts/rokakaka];
         specialArgs = {inherit inputs outputs;};
       };
-      # add more hosts here
     };
   };
 }
