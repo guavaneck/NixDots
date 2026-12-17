@@ -10,17 +10,13 @@
     ../common/optional/pipewire.nix
     ../common/optional/steam.nix
     ../common/optional/obs.nix
+    ../common/optional/parsec.nix
 
     inputs.nix-flatpak.nixosModules.nix-flatpak
   ];
 
   home-manager.users.guava = import ../../home/wyatt/guava.nix;
 
-  services.flatpak = {
-    enable = true;
-    packages = [{appId = "com.parsecgaming.parsec"; origin = "flathub";}];
-    update.auto.enable = true;
-  };
   services.usbmuxd.enable = true;
 
   xdg.portal.wlr.settings.screencast = {
