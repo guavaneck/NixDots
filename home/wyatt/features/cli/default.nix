@@ -19,5 +19,7 @@
     freshfetch
     codex
     nodejs
+    python3
+    omp
   ];
 }

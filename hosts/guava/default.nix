@@ -1,4 +1,4 @@
-{inputs, ...}: {
+{inputs, pkgs, ...}: {
   imports = [
     ./hardware-configuration.nix
 
@@ -18,6 +18,10 @@
   home-manager.users.guava = import ../../home/wyatt/guava.nix;
 
   services.usbmuxd.enable = true;
+  virtualisation.waydroid = {
+    enable = true;
+    package = pkgs.waydroid-nftables;
+  };
 
   xdg.portal.wlr.settings.screencast = {
     chooser_type = "none";
